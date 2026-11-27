@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rise Group — Building Trust Since 2004</title>
+<meta name="description" content="Residential and commercial projects — ongoing, completed and upcoming. RERA registered. On-time delivery.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ THEME — change colours here ============ */
+:root{
+  --ink:#16202b; --ink-2:#4a5563; --muted:#7b8594;
+  --bg:#faf8f4; --card:#ffffff; --line:#e7e2d8;
+  --brand:#e8622c; --brand-dark:#c94a22; --navy:#1d2230;
+  --grad:linear-gradient(90deg,#f6a53a,#e0452d);
+  --ok:#2f7d55; --warn:#c07a12; --info:#2b6cb0;
+  --radius:14px; --shadow:0 10px 30px -12px rgba(22,32,43,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15;letter-spacing:-.01em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:88px 0}
+.eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--brand);font-weight:600;margin-bottom:10px}
+.sec-head{max-width:640px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(1.8rem,3.5vw,2.6rem)}
+.sec-head p{color:var(--ink-2);margin-top:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:600;font-size:.95rem;border:1.5px solid transparent;cursor:pointer;transition:.2s}
+.btn-primary{background:var(--grad);color:#fff}
+.btn-primary:hover{filter:brightness(.92)}
+.btn-ghost{border-color:rgba(255,255,255,.5);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+
+/* nav */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:.25s}
+/* DEMO BANNER — delete these 2 lines + the demo-bar div when real data is in */
+.demo-bar{position:fixed;top:0;left:0;right:0;z-index:70;height:28px;display:flex;align-items:center;justify-content:center;background:#16202b;color:#f6c48a;font-size:.74rem;font-weight:500;letter-spacing:.02em;padding:0 12px;text-align:center}
+body.demo header{top:28px}
+header.solid{background:rgba(250,248,244,.96);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Fraunces,serif;font-size:1.3rem;font-weight:600;color:#fff}
+header.solid .logo,header.solid .nav-links a{color:var(--ink)}
+.logo{background:#fff;padding:6px 14px 6px 10px;border-radius:12px;gap:8px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.logo img{height:36px;width:auto}
+.logo-sub{font-family:Inter,sans-serif;font-size:.68rem;letter-spacing:.28em;font-weight:600;color:var(--brand-dark);padding-left:8px;border-left:1px solid var(--line)}
+header.solid .logo{box-shadow:none;padding-left:0;background:none}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{color:#fff;font-size:.93rem;font-weight:500;opacity:.9}
+.nav-links a:hover{opacity:1;color:var(--brand)}
+.nav-links .btn{padding:9px 18px;color:#fff}
+.menu-btn{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
+header.solid .menu-btn{color:var(--ink)}
+
+/* hero */
+.hero{min-height:92vh;display:flex;align-items:center;color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(115deg,rgba(16,24,34,.92) 0%,rgba(16,24,34,.7) 55%,rgba(16,24,34,.35) 100%),
+  url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1800&q=70') center/cover,var(--navy)}
+.hero-inner{padding:120px 0 80px;max-width:720px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);margin:14px 0 18px}
+.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:1.12rem;opacity:.85;max-width:560px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:36px}
+.badge{font-size:.8rem;padding:7px 14px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:rgba(255,255,255,.06)}
+
+/* stats */
+.stats{margin-top:-60px;position:relative;z-index:2;padding:0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.stat{padding:30px 24px;text-align:center;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:Fraunces,serif;font-size:2.4rem;color:var(--navy);line-height:1}
+.stat span{font-size:.88rem;color:var(--muted)}
+
+/* projects */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+.chip{padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font:500 .9rem Inter,sans-serif;cursor:pointer;color:var(--ink-2)}
+.chip.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chip small{opacity:.6;margin-left:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:24px}
+.card{background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);transition:.25s;cursor:pointer;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.thumb{aspect-ratio:16/10;position:relative;background:var(--navy);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.ph{width:100%;height:100%;display:grid;place-items:end start;padding:18px}
+.status{position:absolute;top:14px;left:14px;font-size:.75rem;font-weight:600;padding:5px 12px;border-radius:999px;background:#fff;display:flex;align-items:center;gap:6px}
+.status i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.s-ongoing i{background:var(--warn)} .s-completed i{background:var(--ok)} .s-upcoming i{background:var(--info)}
+.type-tag{position:absolute;top:14px;right:14px;font-size:.72rem;padding:4px 10px;border-radius:6px;background:rgba(0,0,0,.55);color:#fff}
+.card-body{padding:20px 22px 22px;flex:1;display:flex;flex-direction:column}
+.card h3{font-size:1.3rem}
+.loc{color:var(--muted);font-size:.88rem;margin:4px 0 14px}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;font-size:.85rem;margin-bottom:16px}
+.specs div span{display:block;color:var(--muted);font-size:.75rem}
+.specs div b{font-weight:600}
+.progress{margin-top:auto}
+.progress-top{display:flex;justify-content:space-between;font-size:.8rem;color:var(--ink-2);margin-bottom:6px}
+.bar{height:7px;background:#f6e5da;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--grad);border-radius:9px}
+.delivered{margin-top:auto;font-size:.85rem;color:var(--ok);font-weight:600}
+.rera{font-size:.72rem;color:var(--muted);margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+
+/* why */
+.why{background:var(--navy);color:#fff}
+.why .sec-head p{color:rgba(255,255,255,.7)}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.why-item{padding:28px;border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);background:rgba(255,255,255,.03)}
+.why-item .ic{font-size:1.6rem;margin-bottom:14px}
+.why-item h3{font-size:1.15rem;margin-bottom:8px}
+.why-item p{font-size:.92rem;opacity:.72}
+
+/* approvals */
+.approvals{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+.approval{flex:1 1 200px;padding:18px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.14);font-size:.88rem}
+.approval b{display:block;color:var(--brand);font-size:.95rem}
+
+/* testimonials */
+.t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.t-card{background:var(--card);padding:28px;border-radius:var(--radius);border:1px solid var(--line)}
+.t-card .stars{color:var(--brand);letter-spacing:2px;margin-bottom:12px}
+.t-card p{color:var(--ink-2);font-size:.95rem}
+.t-who{margin-top:18px;display:flex;align-items:center;gap:12px}
+.avatar{width:42px;height:42px;border-radius:50%;background:#fde6d8;color:var(--brand-dark);display:grid;place-items:center;font-weight:600}
+.t-who b{display:block;font-size:.92rem}
+.t-who span{font-size:.8rem;color:var(--muted)}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.about-img{border-radius:var(--radius);aspect-ratio:4/3.4;background:url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1100&q=70') center/cover,var(--navy)}
+.about p{color:var(--ink-2);margin-bottom:14px}
+.founder{display:flex;gap:14px;align-items:center;margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
+
+/* contact */
+.contact{background:#fbefe6}
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:48px}
+.info-row{display:flex;gap:14px;margin-bottom:22px}
+.info-row .ic{width:42px;height:42px;flex:none;border-radius:10px;background:var(--card);display:grid;place-items:center}
+.info-row span{display:block;font-size:.8rem;color:var(--muted)}
+form{background:var(--card);padding:32px;border-radius:var(--radius);box-shadow:var(--shadow)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:.82rem;font-weight:500;margin-bottom:6px;color:var(--ink-2)}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:.93rem;margin-bottom:16px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--brand);border-color:transparent}
+
+footer{background:#111a24;color:rgba(255,255,255,.6);padding:40px 0;font-size:.85rem}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(10,16,24,.7);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal-box{background:var(--card);border-radius:18px;max-width:860px;width:100%;max-height:90vh;overflow:auto;position:relative}
+.modal-box .thumb{aspect-ratio:16/7}
+.close{position:absolute;top:14px;right:14px;z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:#fff;font-size:1.3rem;cursor:pointer}
+.m-body{padding:28px 32px 32px}
+.m-body h3{font-size:1.8rem}
+.m-specs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0;padding:18px;background:var(--bg);border-radius:12px}
+.m-specs span{display:block;font-size:.75rem;color:var(--muted)}
+.m-specs b{font-size:.95rem}
+.m-body h4{font-size:1rem;margin:22px 0 10px}
+.amen{display:flex;flex-wrap:wrap;gap:8px}
+.amen span{font-size:.82rem;padding:6px 12px;background:#fbece2;border-radius:999px}
+.timeline{border-left:2px solid var(--line);margin-left:6px;padding-left:20px}
+.tl{position:relative;padding-bottom:16px;font-size:.9rem}
+.tl::before{content:"";position:absolute;left:-27px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--line)}
+.tl.done::before{background:var(--ok)}
+.tl.now::before{background:var(--warn);box-shadow:0 0 0 4px rgba(232,98,44,.2)}
+.tl small{color:var(--muted);display:block}
+
+.wa{position:fixed;right:20px;bottom:20px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+
+@media (max-width:900px){
+  .nav-links{display:none;position:absolute;top:72px;left:0;right:0;background:var(--bg);flex-direction:column;padding:20px;gap:16px;box-shadow:0 10px 20px rgba(0,0,0,.08)}
+  .nav-links.show{display:flex}
+  .nav-links a{color:var(--ink)}
+  .menu-btn{display:block}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .why-grid,.t-grid{grid-template-columns:1fr}
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .m-specs{grid-template-columns:1fr 1fr}
+  section{padding:64px 0}
+}
+@media (max-width:520px){
+  .grid{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr}
+  .m-body{padding:22px}
+  form{padding:22px}
+}
+</style>
+</head>
+<body class="demo">
+
+<div class="demo-bar">Preview site · projects, figures &amp; reviews are sample content</div>
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="logo"><img src="logo-transparent.png" alt="Rise Group"><span class="logo-sub">GROUP</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#projects">Projects</a>
+      <a href="#why">Why Us</a>
+      <a href="#about">About</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact" class="btn btn-primary">Enquire Now</a>
+    </nav>
+    <button class="menu-btn" aria-label="Menu" onclick="navLinks.classList.toggle('show')">☰</button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-inner">
+      <div class="eyebrow" style="color:#f6a53a">RERA Registered · ISO 9001:2015</div>
+      <h1>Homes built on <em>trust</em>, delivered on time.</h1>
+      <p data-k="tagline"></p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View Our Projects →</a>
+        <a href="#contact" class="btn btn-ghost">Book a Site Visit</a>
+      </div>
+      <div class="badges">
+        <span class="badge">✓ 100% legal titles</span>
+        <span class="badge">✓ Bank-approved projects</span>
+        <span class="badge">✓ Transparent pricing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="wrap"><div class="stats-grid" id="stats"></div></div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Our Portfolio</div>
+      <h2>Projects that speak for themselves</h2>
+      <p>Every project is RERA registered with live construction updates. Click any project for full details, amenities and progress timeline.</p>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Why families choose us</div>
+      <h2>Credibility you can verify</h2>
+      <p>We don't ask for trust — we earn it with paperwork, quality and delivery dates we actually keep.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-item"><div class="ic">📅</div><h3>On-time possession</h3><p>Over 90% of our projects handed over on or before the RERA committed date.</p></div>
+      <div class="why-item"><div class="ic">📜</div><h3>Clear legal titles</h3><p>Title search reports, approvals and OC available for inspection at our office.</p></div>
+      <div class="why-item"><div class="ic">🏗️</div><h3>Quality construction</h3><p>Branded materials, earthquake-resistant RCC structure and third-party quality audits.</p></div>
+      <div class="why-item"><div class="ic">🏦</div><h3>Bank approved</h3><p>Home loans pre-approved by SBI, HDFC, ICICI, Axis and LIC Housing.</p></div>
+      <div class="why-item"><div class="ic">💬</div><h3>Transparent dealing</h3><p>No hidden charges. Complete cost sheet shared before booking.</p></div>
+      <div class="why-item"><div class="ic">🔧</div><h3>After-sales support</h3><p>5-year structural warranty, plus maintenance and holiday-rental management for second-home owners.</p></div>
+    </div>
+    <div class="approvals" id="approvals"></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-img" role="img" aria-label="Construction site"></div>
+    <div>
+      <div class="eyebrow">About Us</div>
+      <h2 style="font-size:clamp(1.8rem,3.5vw,2.5rem);margin-bottom:18px">Two decades of building landmarks</h2>
+      <p data-k="about1"></p>
+      <p data-k="about2"></p>
+      <div class="founder">
+        <div class="avatar" data-k="founderInitials"></div>
+        <div><b data-k="founder"></b><br><span style="color:var(--muted);font-size:.85rem" data-k="founderRole"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Testimonials</div>
+      <h2>From families now living in our homes</h2>
+    </div>
+    <div class="t-grid" id="testimonials"></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <div class="eyebrow">Get in touch</div>
+      <h2 style="font-size:clamp(1.8rem,3.5vw,2.5rem);margin-bottom:28px">Visit a site or our office</h2>
+      <div class="info-row"><div class="ic">📍</div><div><span>Office</span><b data-k="address"></b></div></div>
+      <div class="info-row"><div class="ic">📞</div><div><span>Call us</span><b data-k="phone"></b></div></div>
+      <div class="info-row"><div class="ic">✉️</div><div><span>Email</span><b data-k="email"></b></div></div>
+      <div class="info-row"><div class="ic">🕘</div><div><span>Office hours</span><b>Mon–Sun · 10:00 AM – 7:00 PM</b></div></div>
+    </div>
+    <form id="enq">
+      <div class="row">
+        <div><label>Full name</label><input name="name" required></div>
+        <div><label>Phone</label><input name="phone" type="tel" required></div>
+      </div>
+      <label>Interested in</label>
+      <select name="project" id="projSel"></select>
+      <label>Message (optional)</label>
+      <textarea name="msg" rows="3" placeholder="Preferred configuration, budget, site visit date…"></textarea>
+      <button class="btn btn-primary" style="width:100%;justify-content:center">Send Enquiry on WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>© <span id="yr"></span> <span data-k="name"></span>. All rights reserved.</div>
+    <div>RERA details for each project are listed on the project card. Images are for representation.</div>
+  </div>
+</footer>
+
+<a class="wa" id="waBtn" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.1.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+</a>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box" id="modalBox"></div>
+</div>
+
+<script>
+/* ==========================================================
+   EDIT EVERYTHING BELOW — company info + projects.
+   No coding needed: just change the text between quotes.
+   ========================================================== */
+const COMPANY = {
+  name: "Rise Group",
+  tagline: "20+ years, 25+ projects and 1,200+ happy families across Goa. Every project RERA registered, every promise on paper.",
+  phone: "+91 87670 26607",
+  whatsapp: "918767026607",            // country code + number, no + or spaces
+  email: "sales@risegroup.in",
+  address: "3rd Floor, EDC Patto Plaza, Panaji, Goa 403001",
+  founder: "Rajesh Naik",
+  founderRole: "Founder & Managing Director",
+  about1: "Founded in 2004, we started with a single 12-flat building in Mapusa. Today we have delivered over 8 lakh sq ft of apartments, villas and commercial space across North and South Goa.",
+  about2: "Our philosophy is simple — build homes we'd be proud to live in ourselves, and hand them over when we said we would.",
+  stats: [
+    ["20+","Years of experience"],
+    ["25+","Projects delivered"],
+    ["1,200+","Happy families"],
+    ["8L+","Sq ft constructed"]
+  ],
+  approvals: [
+    ["Goa RERA","All projects registered"],
+    ["ISO 9001:2015","Quality management"],
+    ["CREDAI Goa","Member"],
+    ["TCP Goa","Approved layouts & plans"]
+  ]
+};
+
+/* status: "ongoing" | "completed" | "upcoming"
+   image: paste a photo URL (or "images/xyz.jpg"). Leave "" for an auto placeholder. */
+const PROJECTS = [
+  {
+    name:"Rise Skyline", location:"Porvorim, North Goa", status:"ongoing", type:"Residential",
+    config:"2 & 3 BHK", area:"850 – 1,350 sq ft", price:"₹ 85 L onwards", units:"96 units · 2 blocks",
+    possession:"Dec 2027", progress:62, rera:"PRGO12241234",
+    image:"https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=70",
+    desc:"Two stilt + 5 residential blocks around a landscaped central garden, minutes from the Mandovi bridge and Panaji.",
+    amenities:["Rooftop infinity pool","Clubhouse","Gym","Kids play area","Jogging track","EV charging","24×7 security"],
+    timeline:[["Excavation & foundation","Mar 2025","done"],["Podium slab","Aug 2025","done"],["Tower A – 12th slab","Nov 2026","now"],["Brickwork & plaster","Jun 2027",""],["Possession","Dec 2027",""]]
+  },
+  {
+    name:"Palm Grove Villas", location:"Assagao, North Goa", status:"ongoing", type:"Residential",
+    config:"3 & 4 BHK Villas", area:"2,100 – 3,200 sq ft", price:"₹ 2.4 Cr onwards", units:"18 private villas",
+    possession:"Jun 2027", progress:78, rera:"PRGO11230987",
+    image:"https://images.unsplash.com/photo-1460317442991-0ec209397118?auto=format&fit=crop&w=1200&q=70",
+    desc:"Independent Indo-Portuguese style villas with private pools, set among coconut groves near Anjuna and Vagator.",
+    amenities:["Private pool per villa","Landscaped garden","Gated entry","Rental management","Power backup"],
+    timeline:[["Structure complete","Apr 2026","done"],["Internal finishing","Nov 2026","now"],["Amenities & landscaping","Mar 2027",""],["Possession","Jun 2027",""]]
+  },
+  {
+    name:"Rise Business Bay", location:"Patto, Panaji", status:"ongoing", type:"Commercial",
+    config:"Offices & Retail", area:"400 – 5,000 sq ft", price:"₹ 45 L onwards", units:"G+9 · 120 units",
+    possession:"Mar 2028", progress:35, rera:"PRGO12251122",
+    image:"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=70",
+    desc:"Grade-A office and high-street retail spaces in Panaji's Patto business district.",
+    amenities:["Double-height lobby","High-speed lifts","100% power backup","Multi-level parking","Food court"],
+    timeline:[["Foundation","Jun 2025","done"],["Basement & podium","Jun 2026","done"],["Superstructure – 4th slab","Nov 2026","now"],["Facade glazing","Sep 2027",""],["Possession","Mar 2028",""]]
+  },
+  {
+    name:"Rise Riviera", location:"Dona Paula, Panaji", status:"completed", type:"Residential",
+    config:"2 & 3 BHK", area:"780 – 1,200 sq ft", price:"Sold out", units:"72 units · 3 blocks",
+    possession:"Handed over Feb 2024", delivered:"Delivered 2 months ahead of RERA date", rera:"PRGO05190245",
+    image:"https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=70",
+    desc:"Sea-facing gated community, fully occupied. Society formed and handed over in 2024.",
+    amenities:["Clubhouse","Pool","Gym","Garden","Solar water heating"]
+  },
+  {
+    name:"Rise Residency", location:"Fatorda, Margao", status:"completed", type:"Residential",
+    config:"3 & 4 BHK", area:"1,450 – 2,200 sq ft", price:"Sold out", units:"64 units · 1 tower",
+    possession:"Handed over Oct 2022", delivered:"Delivered on time · OC received", rera:"PRGO03180870",
+    image:"https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?auto=format&fit=crop&w=1200&q=70",
+    desc:"Boutique luxury apartments with only 2 homes per floor.",
+    amenities:["Private lift lobby","Rooftop garden","Gym","Home automation"]
+  },
+  {
+    name:"Mapusa Heights", location:"Mapusa, North Goa", status:"completed", type:"Residential",
+    config:"1 & 2 BHK", area:"540 – 900 sq ft", price:"Sold out", units:"96 units",
+    possession:"Handed over 2019", delivered:"Delivered on time · OC received", rera:"Pre-RERA (OC received)",
+    image:"",
+    desc:"Affordable homes in the heart of Mapusa, close to the market, schools and the bus stand.",
+    amenities:["Garden","Kids play area","CCTV"]
+  },
+  {
+    name:"Rise Arcade", location:"Vasco da Gama", status:"completed", type:"Commercial",
+    config:"Shops & Offices", area:"250 – 2,000 sq ft", price:"Sold out", units:"72 units",
+    possession:"Handed over 2021", delivered:"100% occupied by tenants", rera:"PRGO02170567",
+    image:"",
+    desc:"Busy high-street shopping arcade with anchor tenants and ample parking.",
+    amenities:["Parking","Lifts","Power backup"]
+  },
+  {
+    name:"The Riverside", location:"Ribandar, Tiswadi", status:"upcoming", type:"Residential",
+    config:"3 & 4 BHK", area:"1,600 – 2,600 sq ft", price:"Pre-launch pricing", units:"~150 units",
+    possession:"Launching 2027", rera:"Applied",
+    image:"",
+    desc:"Premium residences overlooking the Mandovi river. Register interest for pre-launch pricing and priority allotment.",
+    amenities:["Riverfront promenade","Sky lounge","Clubhouse","Pool"]
+  }
+];
+/* ================= end of editable section ================= */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LABEL = {ongoing:"Ongoing", completed:"Completed", upcoming:"Upcoming"};
+
+// company text
+COMPANY.founderInitials = COMPANY.founder.split(" ").map(w=>w[0]).join("").slice(0,2);
+document.querySelectorAll("[data-k]").forEach(el => el.textContent = COMPANY[el.dataset.k] ?? "");
+$("#yr").textContent = new Date().getFullYear();
+$("#waBtn").href = `https://wa.me/${COMPANY.whatsapp}`;
+$("#stats").innerHTML = COMPANY.stats.map(([n,l]) => `<div class="stat"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("");
+$("#approvals").innerHTML = COMPANY.approvals.map(([a,b]) => `<div class="approval"><b>${esc(a)}</b>${esc(b)}</div>`).join("");
+
+// placeholder art for projects without images
+function placeholder(p){
+  const hues = {ongoing:"#2a3b4e,#5b4a2a", completed:"#1f3a30,#2c4f3f", upcoming:"#1e2f4a,#33507a"}[p.status];
+  return `<div class="ph" style="background:linear-gradient(135deg,${hues})">
+    <svg viewBox="0 0 200 90" width="70%" style="opacity:.35"><g fill="#fff">
+      <rect x="10" y="30" width="40" height="60"/><rect x="58" y="10" width="46" height="80"/><rect x="112" y="40" width="34" height="50"/><rect x="152" y="22" width="40" height="68"/></g></svg></div>`;
+}
+const thumb = p => p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.outerHTML=''">` : placeholder(p);
+
+// filters
+let current = "all";
+function renderFilters(){
+  const count = s => s==="all" ? PROJECTS.length : PROJECTS.filter(p=>p.status===s).length;
+  $("#filters").innerHTML = ["all","ongoing","completed","upcoming"].filter(s=>count(s))
+    .map(s => `<button class="chip ${s===current?"active":""}" data-s="${s}">${s==="all"?"All Projects":LABEL[s]}<small>${count(s)}</small></button>`).join("");
+  $("#filters").querySelectorAll(".chip").forEach(b => b.onclick = () => { current=b.dataset.s; renderFilters(); renderGrid(); });
+}
+
+function renderGrid(){
+  const list = PROJECTS.map((p,i)=>({...p,i})).filter(p => current==="all" || p.status===current);
+  $("#grid").innerHTML = list.map(p => `
+    <article class="card" onclick="openModal(${p.i})">
+      <div class="thumb">${thumb(p)}
+        <span class="status s-${p.status}"><i></i>${LABEL[p.status]}</span>
+        <span class="type-tag">${esc(p.type)}</span>
+      </div>
+      <div class="card-body">
+        <h3>${esc(p.name)}</h3>
+        <div class="loc">📍 ${esc(p.location)}</div>
+        <div class="specs">
+          <div><span>Configuration</span><b>${esc(p.config)}</b></div>
+          <div><span>Carpet area</span><b>${esc(p.area)}</b></div>
+          <div><span>Price</span><b>${esc(p.price)}</b></div>
+          <div><span>${p.status==="completed"?"Status":"Possession"}</span><b>${esc(p.possession)}</b></div>
+        </div>
+        ${p.status==="ongoing" ? `<div class="progress"><div class="progress-top"><span>Construction progress</span><b>${p.progress}%</b></div><div class="bar"><i style="width:${p.progress}%"></i></div></div>`
+          : p.status==="completed" ? `<div class="delivered">✓ ${esc(p.delivered||"Delivered")}</div>`
+          : `<div class="delivered" style="color:var(--info)">★ Register interest for pre-launch offer</div>`}
+        <div class="rera">Goa RERA: ${esc(p.rera)}</div>
+      </div>
+    </article>`).join("");
+}
+
+function openModal(i){
+  const p = PROJECTS[i];
+  $("#modalBox").innerHTML = `
+    <button class="close" onclick="closeModal()" aria-label="Close">×</button>
+    <div class="thumb">${thumb(p)}<span class="status s-${p.status}"><i></i>${LABEL[p.status]}</span></div>
+    <div class="m-body">
+      <div class="eyebrow">${esc(p.type)} · ${esc(p.location)}</div>
+      <h3>${esc(p.name)}</h3>
+      <p style="color:var(--ink-2);margin-top:10px">${esc(p.desc)}</p>
+      <div class="m-specs">
+        <div><span>Configuration</span><b>${esc(p.config)}</b></div>
+        <div><span>Carpet area</span><b>${esc(p.area)}</b></div>
+        <div><span>Price</span><b>${esc(p.price)}</b></div>
+        <div><span>Size</span><b>${esc(p.units)}</b></div>
+        <div><span>Possession</span><b>${esc(p.possession)}</b></div>
+        <div><span>Goa RERA No.</span><b>${esc(p.rera)}</b></div>
+      </div>
+      ${p.status==="ongoing" ? `<div class="progress-top"><span>Overall construction progress</span><b>${p.progress}%</b></div><div class="bar"><i style="width:${p.progress}%"></i></div>` : ""}
+      ${p.amenities?.length ? `<h4>Amenities</h4><div class="amen">${p.amenities.map(a=>`<span>${esc(a)}</span>`).join("")}</div>` : ""}
+      ${p.timeline?.length ? `<h4>Construction timeline</h4><div class="timeline">${p.timeline.map(([t,d,s])=>`<div class="tl ${s}"><b>${esc(t)}</b><small>${esc(d)}${s==="now"?" · in progress":s==="done"?" · completed":""}</small></div>`).join("")}</div>` : ""}
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:26px">
+        <a class="btn btn-primary" href="#contact" onclick="closeModal();$('#projSel').value='${esc(p.name)}'">${p.status==="completed"?"Enquire about similar homes":"Book a site visit"}</a>
+        <a class="btn" style="border-color:var(--line)" target="_blank" rel="noopener" href="https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent("Hi, I'm interested in "+p.name)}">WhatsApp us</a>
+      </div>
+    </div>`;
+  $("#modal").classList.add("open"); document.body.style.overflow="hidden";
+}
+function closeModal(){ $("#modal").classList.remove("open"); document.body.style.overflow=""; }
+document.addEventListener("keydown", e => e.key==="Escape" && closeModal());
+
+// testimonials — edit freely
+const TESTIMONIALS = [
+  ["Anil & Sheetal Kamat","Rise Riviera","We got possession two months early. The build quality and the way the team handled paperwork made it stress-free."],
+  ["Ryan Fernandes","Rise Residency","Four years in, not a single seepage or crack. You can tell they didn't cut corners on materials."],
+  ["Priya Menon","Mapusa Heights","As a first-time buyer, the transparent cost sheet with no hidden charges is what convinced me. Highly recommended."]
+];
+$("#testimonials").innerHTML = TESTIMONIALS.map(([n,p,t]) => `
+  <div class="t-card"><div class="stars">★★★★★</div><p>“${esc(t)}”</p>
+  <div class="t-who"><div class="avatar">${esc(n[0])}</div><div><b>${esc(n)}</b><span>Resident, ${esc(p)}</span></div></div></div>`).join("");
+
+// enquiry form → WhatsApp
+$("#projSel").innerHTML = PROJECTS.filter(p=>p.status!=="completed").map(p=>`<option>${esc(p.name)}</option>`).join("") + `<option>General enquiry</option>`;
+$("#enq").onsubmit = e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const text = `New enquiry\nName: ${f.get("name")}\nPhone: ${f.get("phone")}\nProject: ${f.get("project")}\n${f.get("msg")||""}`;
+  window.open(`https://wa.me/${COMPANY.whatsapp}?text=${encodeURIComponent(text)}`, "_blank");
+};
+
+// header on scroll
+const hdr = $("#hdr");
+const onScroll = () => hdr.classList.toggle("solid", scrollY > 40);
+addEventListener("scroll", onScroll); onScroll();
+document.querySelectorAll(".nav-links a").forEach(a => a.onclick = () => navLinks.classList.remove("show"));
+
+renderFilters(); renderGrid();
+</script>
+</body>
+</html>
